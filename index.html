@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+ <meta name="theme-color" content="#fdfbf5">
+ <meta name="description" content="Shashank Hegde’s interactive portfolio. Explore my work in full-stack development, design and AI, or leave a doodle on my sketchpad.">
+ <title>Shashank Hegde · Full-Stack Developer &amp; AI Enthusiast</title>
+ <link rel="icon" href="assets/eyes.svg">
+ <link rel="preload" as="font" crossorigin href="assets/DMSans_700Bold.woff" type="font/woff">
+ <link rel="preload" as="image" href="assets/head.webp">
+ <link rel="preload" as="image" href="assets/laptop.webp">
+ <link rel="stylesheet" href="style.css">
+ <link rel="stylesheet" href="chapters.css">
+ <link rel="stylesheet" href="portfolio.css">
+ <link rel="stylesheet" href="extras.css">
+ <script src="portfolio.js" defer></script>
+ <script src="page.js" defer></script>
+ <script src="sketch.js" defer></script>
+ <script src="chapters.js" defer></script>
+ <script src="extras.js" defer></script>
+<link rel="stylesheet" href="entry.css">
+<script src="entry.js" defer></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="defs" width="0" height="0">
+ <symbol id="wink" viewBox="0 0 58 42"><g stroke-width="3" stroke="#171812" fill="#fff"><ellipse cx="17" cy="21" rx="12.5" ry="17" transform="rotate(12 17 21)"/><ellipse cx="41" cy="21" rx="12.5" ry="17" transform="rotate(12 41 21)"/></g></symbol>
+ <symbol id="star" viewBox="0 0 66 64"><path d="M36 2C37 22 43 28 64 30 43 34 37 41 33 62 31 42 24 36 2 34 23 31 30 25 36 2Z" stroke="#171812" stroke-width="3.7" stroke-linejoin="round" fill="currentColor"/></symbol>
+ <symbol id="spark" viewBox="0 0 50 50"><path d="m26 4-2 42M4 21l42 8M11 9l29 33M9 40l33-30" stroke-width="7" stroke-linecap="round"/></symbol>
+ <symbol id="mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.5 6 8.5 6.5L20.5 6"/></symbol>
+ <symbol id="download" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3.5 15.5V19q0 2 2 2h13q2 0 2-2v-3.5"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="3.5" d="M8.4 6v12m7.2-12v12"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path d="m7 4.5 12 7.5-12 7.5z" fill="currentColor"/></symbol>
+ <symbol id="add" viewBox="0 0 24 24"><path d="M3 12h18M12 3v18"/></symbol>
+ <symbol id="reply" viewBox="0 0 24 24"><path d="M8 4 3 9l5 5M4 9h11a5.6 5.6 0 1 1 0 11H7"/></symbol>
+ <symbol id="bin" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3m-10 0 1 13q0 2 2 2h8q2 0 2-2l1-13m-9 4v7m4-7v7"/></symbol>
+ <symbol id="copy-icon" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M3 15V6q0-3 3-3h9"/></symbol>
+ <symbol id="pin" viewBox="0 0 24 24"><path d="M12 21C8 17 4.5 13.8 4.5 9.5a7.5 7.5 0 1 1 15 0C19.5 13.8 16 17 12 21Z"/><circle cx="12" cy="9.5" r="2.7"/></symbol>
+ <symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" stroke-width="2.9"/></symbol>
+ <symbol id="scribble" viewBox="0 0 220 26"><path pathLength="1" d="M4 18 Q71 3 168 6 Q207 8 215 11 Q156 9 54 21" fill="none" stroke-width="5"/></symbol>
+</svg>
+<div id="trail" aria-hidden="true"><svg width="100%" height="100%"><path id="tail"></path></svg><span></span></div>
+<a class="skip" href="#work">Skip to my work</a>
+<header>
+ <div class="wrap top">
+  <a class="logo" href="#home" aria-label="Shashank Hegde, home">
+   <svg class="peepers" viewBox="0 0 58 42" aria-hidden="true"><use href="#wink"/><g class="look" stroke="none" fill="currentColor"><ellipse cx="17" cy="21" rx="5.7" ry="8.1"/><ellipse cx="41" cy="21" rx="5.7" ry="8.1"/></g></svg>
+   <span>Shashank Hegde</span>
+  </a>
+  <nav aria-label="Main">
+   <a href="#home" aria-current="location">Home<svg preserveAspectRatio="none"><use href="#scribble"/></svg></a>
+   <a href="#work">My Work<svg preserveAspectRatio="none"><use href="#scribble"/></svg></a>
+   <a href="#playground">Playground<svg preserveAspectRatio="none"><use href="#scribble"/></svg></a>
+   <button type="button" class="round directory-toggle" aria-label="All sections" title="All sections" aria-expanded="false" aria-controls="directory">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6H20"/><path d="M4 12h16"/><path d="M4 18H20"/></svg>
+   </button>
+  </nav>
+  <div class="top-actions">
+   <button class="round quiet" id="motion" aria-label="Pause motion" title="Pause motion"><svg><use href="#pause"/></svg></button>
+   <a href="#contact" class="contact-link magnetic">Let’s talk<svg><use href="#mail"/></svg></a>
+  </div>
+  <div id="directory" hidden>
+   <div class="directory-label">In this sketchbook <svg viewBox="0 0 66 64" aria-hidden="true"><use href="#star"/></svg></div>
+   <div class="directory-links">
+    <a href="#home">Home</a><a href="#about">About me</a><a href="#thoughts">My thoughts</a><a href="#education">Education</a><a href="#work">What I do</a><a href="#projects">Projects</a>
+    <a href="#activities">Extracurricular</a><a href="#hobbies">Hobbies</a><a href="#certificates">Certificates</a><a href="#playground">Playground</a><a href="#contact">Contact me</a><a href="#message">Send a message</a>
+   </div>
+  </div>
+ </div>
+</header>
+<div class="flight-lane" aria-hidden="true">
+ <div class="ink-trace"></div>
+ <div class="traveller">
+  <svg viewBox="0 0 66 88" class="pencil" stroke-width="3">
+   <g class="wings" fill="white" stroke-width="2.6">
+    <path class="feathers left" d="M26 34C13 14 1 19 5 30Q6 33 12 37C2 37 5 48 16 47C10 53 19 58 27 51Z"/>
+    <path class="feathers right" d="M41 34C54 14 66 19 62 30Q61 33 55 37C65 37 62 48 51 47C57 53 48 58 40 51Z"/>
+   </g>
+   <path d="M20 56V14Q20 7 28 7H38Q46 7 46 14V56L33 82Z" fill="#ffd142" stroke-width="2.7"/>
+   <path d="M20 20V13Q20 7 28 7H38Q46 7 46 13V20Z" fill="#ff9991"/>
+   <rect x="19" y="18" width="28" height="8" rx="3" fill="#fefdf7"/>
+   <path d="M20 56Q22 51 27 56Q33 50 39 56Q44 51 46 56L33 82Z" fill="#ffdfb6"/>
+   <path d="M28 72Q33 69 38 72L33 82Z" fill="#2845ed"/>
+   <g fill="currentColor"><ellipse cx="27.5" cy="36" rx="1.15" ry="2.3"/><ellipse cx="38.5" cy="36" rx="1.15" ry="2.3"/></g>
+   <path d="M29 43Q33 48 37 43" stroke-width="2.4"/>
+   <g class="pencil-dash" stroke-width="2.8"><path d="M12 10 7 2M32 1V-6M54 10l5-9"/></g>
+  </svg>
+ </div>
+</div>
+<main>
+ <section class="landing wrap" id="home" aria-labelledby="intro">
+  <div class="intro">
+   <h1 id="intro" aria-label="Hi, I’m Shashank."><span class="hi" aria-hidden="true">Hi, I’m<svg class="rays" viewBox="0 0 80 82"><path d="m12 37Q16 21 16 6M30 45C43 28 49 21 56 15M39 62Q53 56 73 55" stroke-width="8"/></svg></span><span class="name" aria-hidden="true"><span id="letters">Shashank.</span>
+    <svg class="swash" viewBox="0 0 630 49" preserveAspectRatio="none"><path pathLength="1" d="M9 33 Q111 8 335 10 Q550 8 620 16 C502 16 230 24 131 41" stroke-width="12"/></svg>
+   </span></h1>
+   <p><strong>Full-Stack Developer</strong> &amp; <strong>AI Enthusiast.</strong><br>Turning ideas into intuitive digital experiences.</p>
+   <div class="buttons"><a class="primary magnetic" href="#projects">See my work</a>
+    <a class="line-link" href="https://drive.google.com/uc?export=download&amp;id=1nLM5CNgenAs_JFd1eLX_KVNa0yNa9Ezn" target="_blank" rel="noopener noreferrer" aria-label="Download resume">Resume <svg><use href="#download"/></svg></a>
+   </div>
+  </div>
+  <div class="art-frame">
+   <button type="button" id="portrait" class="portrait" title="See my photo" aria-label="Switch from my illustrated portrait to my photo" aria-pressed="false">
+    <span class="paper-portrait">
+     <svg viewBox="0 0 1000 900" class="backmarks" aria-hidden="true">
+      <path class="sunpatch" d="M103 541C88 342 232 178 489 149 745 119 868 269 877 447 890 654 792 772 545 780 303 787 114 746 103 541Z"/>
+      <g class="orbit">
+       <use href="#star" x="90" y="251" width="77" height="82" class="gold"/>
+       <use href="#star" x="153" y="216" width="38" height="39" class="small-star"/>
+       <use href="#star" x="839" y="399" width="67" height="73" class="blue"/>
+      </g>
+      <g class="loopy"><path d="M16 554C26 503 110 448 134 480 161 512 70 524 90 458Q106 411 196 374" stroke-width="7" pathLength="1"/></g>
+      <path d="M855 553q17-19 27-45m-5 62 50-28m-35 48 31-2" stroke-width="8"/>
+     </svg>
+     <span class="body-art"><img src="assets/laptop.webp" alt="" fetchpriority="high" draggable="false"></span>
+     <span class="face">
+      <img src="assets/head.webp" alt="" draggable="false" fetchpriority="high">
+      <svg class="features" aria-hidden="true" viewBox="0 0 1254 1254">
+       <defs><path id="white-left" d="M387 685 C389 651 415 632 459 632 C503 632 545 652 544 696 C543 728 508 744 464 745 C425 745 383 727 387 685 Z"/>
+       <path id="white-right" d="M676 694 C676 656 709 633 752 632 C803 631 832 651 832 688 C832 722 803 747 752 746 C710 746 676 731 676 694Z"/>
+       <clipPath id="sockets"><use href="#white-left"/><use href="#white-right"/></clipPath></defs>
+       <g stroke="none" fill="#fcf9ef"><use href="#white-left"/><use href="#white-right"/></g>
+       <g clip-path="url(#sockets)">
+        <g id="pupils" fill="#151512" stroke="none">
+         <g><ellipse cx="469" cy="690" rx="30" ry="32"/><circle cx="459" cy="678" r="7" fill="white"/></g>
+         <g><ellipse cx="750" cy="690" rx="30" ry="32"/><circle cx="740" cy="678" r="7" fill="white"/></g>
+        </g>
+        <path id="lids" d="M365 600H850V615H365Z" fill="#ef9052" stroke="#1b1711" stroke-width="12"/>
+       </g>
+      </svg>
+     </span>
+     <svg class="steam" viewBox="0 0 96 97" aria-hidden="true"><path d="M21 90C26 71 3 63 15 41S20 19 22 16M50 74C61 53 29 49 49 25S57 8 57 5M78 89C88 61 61 66 79 37"/></svg>
+     <span class="callout"><span class="fine">Click me!</span><span class="coarse">Tap me!</span><svg viewBox="0 0 113 78" aria-hidden="true"><path d="M105 5C111 41 61 51 59 23 57 4 97 30 57 52 43 60 28 59 9 56M23 43Q14 50 7 57Q15 61 23 70" stroke-width="3.3" pathLength="1"/></svg></span>
+    </span>
+    <span class="real-photo"><span class="tape"></span><span class="print"><img src="assets/lake.webp" alt="Shashank Hegde outdoors" draggable="false"></span><span class="photo-note">That’s me! <span class="swap-hint">Flip back</span></span></span>
+   </button>
+  </div>
+  <div class="base-row">
+   <div class="where"><svg><use href="#pin"/></svg>Mangaluru, India</div>
+   <div class="profiles"><a class="line-link" target="_blank" rel="noopener noreferrer" href="https://github.com/ShashankHegde-svg">GitHub</a><span></span><a class="line-link" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/shashankgopalkrishnahegde/">LinkedIn</a></div>
+  </div>
+ </section>
+ <section class="about section" id="about" aria-labelledby="about-title">
+  <div class="wrap bio-grid">
+   <div class="photo-mount" data-reveal>
+    <div class="snapshot">
+     <div class="snapshot-art">
+      <img loading="lazy" src="assets/travel.webp" width="865" height="1536" alt="Shashank at a hilltop viewpoint in a pink polo">
+      <svg viewBox="0 0 400 434" aria-hidden="true" class="photo-doodles">
+       <g stroke-width="4.1" stroke="#ffdc3a">
+        <path pathLength="1" class="crown" d="M230 94Q215 79 203 52Q220 54 245 67Q249 39 257 22L277 59Q290 43 312 33Q307 62 300 83Q273 83 230 94M235 100Q265 92 294 90"/>
+        <path pathLength="1" d="M189 105 173 98M196 92 185 78M318 87 336 73M326 103 349 100"/>
+       </g>
+       <g stroke="#fffdf6" stroke-width="4">
+        <path pathLength="1" d="M71 192C28 157 18 138 31 126Q48 112 62 140Q71 110 90 121C107 133 91 166 71 192Z"/>
+        <path pathLength="1" d="M297 395C343 418 389 375 357 361 328 345 353 415 381 313"/>
+        <path pathLength="1" d="M66 33Q65 63 38 73 68 77 66 103 72 71 92 69 70 66 66 33Z"/>
+        <path pathLength="1" d="M343 228Q343 255 319 258 347 264 344 287Q346 260 367 256 349 256 343 228Z"/>
+       </g>
+      </svg>
+     </div>
+     <div class="signature">Shashank Hegde <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="var(--sun)"/><path d="M19 15v6m10-6v6M14 27Q23 43 35 27" stroke-width="3.2"/></svg></div>
+     <span class="tape"></span>
+    </div>
+    <svg class="photo-rays" viewBox="0 0 90 86" aria-hidden="true"><path d="m62 22 5-17M39 36 14 8M27 61 3 58" stroke-width="6"/></svg>
+    <svg class="bio-star" viewBox="0 0 66 64" aria-hidden="true"><use href="#star"/></svg>
+   </div>
+   <div class="bio-copy" data-reveal>
+    <h2 id="about-title" class="display">About <span class="blue-word">me.</span></h2>
+    <p>I’m <strong>Shashank Hegde</strong>, a final-year Computer Science and Engineering student at Canara Engineering College in Mangaluru, Karnataka.</p>
+    <p>I chose computer science because I could take an idea in my head and make it work. I think like a designer, too. I care about what people see, how each interaction feels and the engineering underneath it.</p>
+    <details class="more-about"><summary>A little more about me</summary>
+     <p>I’m curious, a little filmy, and always experimenting. Good visuals, meaningful words and the right song can turn an ordinary moment into a memory.</p>
+     <p>I want to become a versatile software engineer, learn from talented people and build products of my own that make everyday tasks easier.</p>
+    </details>
+    <button type="button" class="draw-photo" aria-pressed="false">
+     <svg viewBox="0 0 32 32" aria-hidden="true"><path d="m4 28 2-8 18-17q1-1 3 1l2 2q2 2 0 4L12 27Z" fill="var(--sun)"/><path d="m6 20 6 7-8 1Z" fill="white"/><path d="m20 7 6 6m-3-9 6 6M4 28l4-1-3-3Z" fill="currentColor"/></svg>
+     <span>Add doodles</span>
+    </button>
+   </div>
+  </div>
+ </section>
+ <section class="thoughts section wrap" id="thoughts" aria-labelledby="thought-title">
+  <div class="thought-intro" data-reveal>
+   <svg class="idea" viewBox="0 0 125 132" aria-hidden="true">
+    <g class="bulb-rays"><path d="m24 34-12-6m31-14-5-11M65 11l2-9m22 16 7-11m9 29 13-6m-8 28 12 3M17 54 3 55m20 20-13 6m95-3 9 7"/></g>
+    <path d="M45 98C45 81 26 82 26 58C25 11 97 9 98 56C98 78 81 83 79 98Z" fill="var(--sun)"/>
+    <path d="M55 96 47 57C52 63 58 67 62 57 66 67 72 65 77 55L69 96"/>
+    <path d="M45 97 80 94 78 113 50 116Z" fill="white"/><path d="M45 104 80 101m-33 9 33-3M53 116C54 134 74 132 75 114Z" fill="var(--blue)"/>
+   </svg>
+   <h2 id="thought-title" class="display">My thoughts<span class="blue-word">.</span></h2>
+   <div class="topics" role="group" aria-label="Read a thought">
+    <button aria-pressed="true" aria-controls="idea-stack" type="button">Growth</button>
+    <button aria-pressed="false" aria-controls="idea-stack" type="button">AI</button>
+    <button aria-pressed="false" aria-controls="idea-stack" type="button">Consistency</button>
+    <button aria-pressed="false" aria-controls="idea-stack" type="button">Lessons</button>
+    <button aria-pressed="false" aria-controls="idea-stack" type="button">A quote</button>
+   </div><p class="still-building">Still learning. Still building. Still becoming.</p>
+  </div>
+  <div class="idea-stack" id="idea-stack" data-reveal>
+   <div class="memo" aria-live="polite" aria-atomic="true">
+    <div><span>At my own pace</span><p>I don’t have everything figured out yet, and I’m comfortable with that. Each success and failure teaches me who I want to become.</p></div>
+    <div hidden><span>On responsible AI</span><p>I’m excited by how AI can expand creativity. I want to understand the tools I use, question their decisions and leave room for human judgment.</p></div>
+    <div hidden><span>Showing up</span><p>Small improvements, repeated every day, add up. You don’t need to know everything to begin. You need the patience to keep going.</p></div>
+    <div hidden><span>A debugging lesson</span><p>I’ve spent hours chasing a bug that turned out to be one configuration mistake. Now I know when to step back and question my assumptions.</p></div>
+    <div hidden><span>A line I keep coming back to</span><p><q lang="hi-Latn">Jo seekha hai, woh yaad rahega. Jo banna hai, woh banke dikhaayenge.</q><small>I’ll remember what I’ve learned, and I’ll become the person I’ve set out to be.</small></p></div>
+   </div>
+   <button type="button" class="turn-note" aria-label="Next thought" title="Next thought"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 8H4V29H24V25M9 3H28V18L21 24H9Z"/><path d="M28 17H21V24M14 9H23M14 13H20"/></svg></button>
+  </div>
+ </section>
+ <section class="education section" id="education" aria-labelledby="education-title">
+  <div class="wrap">
+   <h2 class="display" id="education-title">Education<span class="blue-word">.</span></h2>
+   <div class="study-map">
+    <svg class="route" viewBox="0 0 1000 140" preserveAspectRatio="none" aria-hidden="true">
+     <path class="route-line" pathLength="1" d="M80 74C212 113 239 2 359 50S538 125 592 71C625 33 545 8 541 56S630 138 725 82Q835 9 937 57"/>
+     <path class="route-path" pathLength="1" d="M80 74C212 113 239 2 359 50S538 125 592 71C625 33 545 8 541 56S630 138 725 82Q835 9 937 57"/>
+    </svg>
+    <article class="study-stop">
+     <div class="study-art"><svg class="school" viewBox="0 0 160 120" aria-hidden="true">
+      <path d="M69 32V5l31 7-31 10" fill="#fc8776"/><path d="M12 105V62h127v43Z" fill="#ffb090"/>
+      <path d="M39 106V54l31-25 33 25v52Z" fill="#fffdfa"/><path d="M31 59 70 25l41 34" stroke-width="9" stroke="#171812"/><path d="M31 59 70 25l41 34" stroke-width="3" stroke="#6b7df4"/>
+      <path fill="#97d5ff" d="M55 105V81q16-18 31 0v24M19 72h13v19H19zM113 72h13v19h-13z"/><circle cx="71" cy="56" r="9" fill="#ffe472"/><path d="M71 51v5l5 1M6 106h145"/>
+     </svg></div>
+     <span class="study-date">Secondary school</span>
+     <h3>Shree Bharathi English Medium School</h3><p>Kavalakki, Honnavara<br>Uttara Kannada</p>
+     <span class="score">91%</span>
+    </article>
+    <article class="study-stop">
+     <div class="study-art">
+      <svg class="books" viewBox="0 0 149 114" aria-hidden="true">
+       <g class="book"><path d="M29 78H133V105H29C9 105 9 78 29 78Z" fill="#84dcbc"/><path d="M132 84H32C18 84 18 99 32 99H132Z" fill="white"/><path d="M124 84q-4 7 0 15M95 92H56"/></g>
+       <g class="book"><path d="M11 49H116C137 49 137 77 116 77H11Z" fill="#ff9c9e"/><path d="M12 55H111C125 55 125 71 111 71H12Z" fill="white"/><path d="M17 55Q23 63 17 71M85 62H33"/></g>
+       <g class="book"><path d="M31 20H135V48H31C10 48 11 20 31 20Z" fill="var(--sun)"/><path d="M135 26H32C21 26 21 42 32 42H135Z" fill="white"/><path d="M129 26Q124 34 129 42M91 34H59"/><path d="M45 34H58V60L51 55 45 60Z" fill="var(--blue)"/></g>
+      </svg>
+     </div>
+     <span class="study-date">2021 – 2023</span>
+     <h3>SDM PU College</h3><p>Pre-university · PCMC<br>Honnavara</p><details class="study-extra"><summary>Subjects</summary><p>Physics, Chemistry, Mathematics and Computer Science.</p></details>
+     <span class="score">91.66%</span>
+    </article>
+    <article class="study-stop">
+     <div class="study-art">
+      <svg class="cap" viewBox="0 0 160 120" aria-hidden="true">
+       <path d="M34 48V85Q80 121 125 85V45Z" fill="#162d98"/>
+       <path d="M35 75Q77 107 125 75V85Q83 119 35 85Z" fill="var(--blue)"/>
+       <path d="M5 40 78 9 155 39 79 75Z" fill="#4867ff"/>
+       <g class="tassel"><path d="M78 39 138 57V89"/><path d="M138 82Q147 89 145 107H131Q129 93 138 82Z" fill="var(--sun)"/><circle cx="138" cy="83" r="4.5" fill="var(--sun)"/></g>
+       <ellipse cx="78" cy="38" rx="7" ry="4" fill="var(--sun)"/>
+      </svg>
+     </div>
+     <span class="study-date">2023 – 2027 (expected)</span>
+     <h3>Canara Engineering College</h3><p>B.E. in Computer Science and Engineering<br>VTU · Mangaluru · Final year</p>
+     <span class="score">8.5 / 10 CGPA</span>
+    </article>
+   </div>
+  </div>
+ </section>
+ <section class="work section" id="work" aria-labelledby="work-title">
+  <div class="wrap">
+   <div class="title-row">
+    <h2 id="work-title" class="display">What I <span class="marked">do<svg preserveAspectRatio="none" viewBox="0 0 220 26"><use href="#scribble"/></svg></span>.</h2>
+    <span class="annotation workhint"><span class="fine">Hover to play</span><span class="coarse">Tap to explore</span><svg viewBox="0 0 82 46"><path d="M2 3C18 36 51 46 73 18M56 19 75 15 76 34"/></svg></span>
+   </div>
+   <div class="work-list">
+    <article class="project purple" data-reveal>
+     <button class="project-toggle" id="design-lab" aria-controls="design-lab-notes" aria-expanded="false">
+      <span class="scene design" aria-hidden="true">
+       <span class="ui-panel">
+        <span class="toolbar"><i></i><i></i><i></i></span>
+        <span class="work-ui"><span class="box-logo"><b></b><b></b><b></b></span><span class="ui-line"></span><span class="ui-line short"></span><span class="ui-line"></span></span>
+        <span class="ui-content"><span class="welcome-text">My workspace</span><span class="ui-line"></span><span class="tasks">
+         <span><b><svg><use href="#tick"/></svg></b>Pick a colour palette</span>
+         <span><b><svg><use href="#tick"/></svg></b>Design the dashboard</span>
+         <span><b class="final-task"><svg><use href="#tick"/></svg></b>Review the prototype</span>
+        </span></span>
+       </span>
+       <span class="pointer-label"><svg viewBox="0 0 38 39"><path d="M3 3 34 16 20 21 15 35Z"/></svg><span>Shashank</span></span>
+       <svg class="flourish" viewBox="0 0 130 93"><path d="M4 26Q51-13 81 20C111 59 44 63 53 33 60 6 103 12 119 82M99 69 120 83 125 62" pathLength="1"/></svg>
+      </span>
+      <span class="work-heading"><span><span class="work-title">UI/UX design</span><span class="role">From a rough sketch to a responsive interface</span></span><span class="round expand"><svg><use href="#add"/></svg></span></span>
+     </button>
+     <div class="notes" id="design-lab-notes" role="region" aria-labelledby="design-lab" hidden><div><p>I start with the task someone needs to finish. I sketch the flow, prototype it in Figma and refine the details in HTML, CSS and React.</p></div></div>
+    </article>
+    <article class="project mint" data-reveal>
+     <button class="project-toggle" id="stack-lab" aria-expanded="false" aria-controls="stack-lab-notes">
+      <span class="scene code" aria-hidden="true">
+       <span class="code-panel">
+        <span class="toolbar"><i></i><i></i><i></i><span>server.js</span></span>
+        <span class="code-body"><span><em>app</em>.get(<i>'/tasks'</i>,</span><span>  <b>async</b> (req, res) <b>=&gt;</b> {</span><span>    <b>const</b> tasks = <b>await</b></span><span>      <em>Task</em>.find()</span><span>    res.json(tasks)<u></u></span><span>  })</span></span>
+       </span>
+       <span class="status"><svg><use href="#tick"/></svg>200 OK</span>
+       <svg class="code-star" viewBox="0 0 66 64"><use href="#star"/></svg>
+       <svg class="code-star little" viewBox="0 0 66 64"><use href="#star"/></svg>
+      </span>
+      <span class="work-heading"><span><span class="work-title">Full-stack development</span><span class="role">Interfaces, APIs and databases</span></span><span class="round expand"><svg><use href="#add"/></svg></span></span>
+     </button>
+     <div class="notes" id="stack-lab-notes" role="region" aria-labelledby="stack-lab" hidden><div><p>I build interactive pages with React and Next.js, connect them to Node.js, Express or FastAPI, and store their data in MongoDB, MySQL or PostgreSQL.</p></div></div>
+    </article>
+    <article class="project waveform" data-reveal>
+     <button class="project-toggle" id="waveform-lab" aria-controls="waveform-notes" aria-expanded="false">
+      <span class="scene" aria-hidden="true"><span class="speech"><span class="speak-bars"><i style="--h:22%;--n:0"></i><i style="--h:38%;--n:1"></i><i style="--h:52%;--n:2"></i><i style="--h:35%;--n:3"></i><i style="--h:60%;--n:4"></i><i style="--h:70%;--n:5"></i><i style="--h:34%;--n:6"></i><i style="--h:45%;--n:7"></i><i style="--h:77%;--n:8"></i><i style="--h:51%;--n:9"></i><i style="--h:64%;--n:10"></i><i style="--h:83%;--n:11"></i><i style="--h:65%;--n:12"></i><i style="--h:33%;--n:13"></i><i style="--h:54%;--n:14"></i><i style="--h:36%;--n:15"></i><i style="--h:77%;--n:16"></i><i style="--h:62%;--n:17"></i><i style="--h:32%;--n:18"></i><i style="--h:48%;--n:19"></i><i style="--h:56%;--n:20"></i><i style="--h:36%;--n:21"></i><i style="--h:22%;--n:22"></i></span></span><span class="bubble-yes">Got it!</span></span>
+      <span class="work-heading"><span><span class="work-title">AI &amp; voice</span><span class="role">From a spoken request to a useful action</span></span><span class="round expand"><svg><use href="#add"/></svg></span></span>
+     </button>
+     <div class="notes" id="waveform-notes" role="region" aria-labelledby="waveform-lab" hidden><div><p>I combine Python and LangGraph with LiveKit, Deepgram and Cartesia. For actions like sending an email, I give people a chance to review the draft first.</p></div></div>
+    </article>    <article class="project devices" data-reveal>
+     <button class="project-toggle" id="devices-lab" aria-controls="devices-notes" aria-expanded="false">
+      <span class="scene" aria-hidden="true"><svg class="chip" viewBox="0 0 280 170"><path stroke-width="7" d="M94 51H55L30 22H10M94 81H18M94 112H51L27 144H10M186 51H225L250 22H270M186 81H262M186 112H229L253 144H270"/>
+       <g fill="#fffdf6" class="pins"><circle cx="10" cy="22" r="9" style="--n:0"/><circle cx="18" cy="81" r="9" style="--n:1"/><circle cx="10" cy="144" r="9" style="--n:2"/><circle cx="270" cy="22" r="9" style="--n:3"/><circle cx="262" cy="81" r="9" style="--n:4"/><circle cx="270" cy="144" r="9" style="--n:5"/></g>
+       <rect x="84" y="29" rx="15" width="118" height="117" fill="#181914"/><rect x="79" y="23" rx="15" width="118" height="117" fill="#fff"/><rect x="90" y="34" width="96" height="95" rx="8" fill="#7353d5"/><path d="M122 64v11m33-11v11m-37 20q19 25 41 0" stroke-linecap="round" stroke="white" stroke-width="7"/></svg></span>
+      <span class="work-heading"><span><span class="work-title">Connected devices</span><span class="role">Fleet monitoring and adaptive updates</span></span><span class="round expand"><svg><use href="#add"/></svg></span></span>
+     </button>
+     <div class="notes" id="devices-notes" role="region" aria-labelledby="devices-lab" hidden><div><p>I work with Docker, MQTT and ESP32 hardware to explore what happens when some devices in a fleet struggle to update.</p></div></div>
+    </article>
+   </div>
+   <details class="tech-index"><summary>All skills &amp; tools</summary><dl>
+     <dt>Languages</dt><dd>Python, JavaScript, TypeScript, C, C++, Java, SQL, Solidity</dd>
+     <dt>Frontend &amp; design</dt><dd>HTML, CSS, React, Next.js, Figma</dd>
+     <dt>Backend</dt><dd>Node.js, Express, FastAPI, Flask, REST APIs</dd>
+     <dt>Databases</dt><dd>MongoDB, PostgreSQL, MySQL, Firestore</dd>
+     <dt>AI &amp; voice</dt><dd>LangGraph, LiveKit, Deepgram, Cartesia</dd>
+     <dt>Tools &amp; systems</dt><dd>Git, GitHub, Docker, Firebase, MQTT, ESP32</dd>
+   </dl></details>
+  </div>
+ </section>
+ <section id="projects" class="projects section wrap" aria-labelledby="projects-title">
+  <div class="project-intro" data-reveal>
+   <h2 class="display" id="projects-title">Projects<span class="blue-word">.</span></h2>
+   <p class="project-lead">Seven builds, from a voice assistant to a fleet of connected vehicles. Open a project to see how it works.</p>
+   <a class="primary magnetic" href="#selected-projects">Explore projects</a>
+  </div>
+  <div class="folio-holder" data-reveal>
+   <a class="folio" href="#selected-projects" aria-label="Open my seven projects">
+    <svg class="folder-rear" viewBox="0 0 440 300" aria-hidden="true"><path d="M20 283V37Q20 19 39 19H159Q171 19 182 32L199 55H392Q412 55 412 75V284Z" fill="#ffb72b"/></svg>
+    <span class="slip design-sheet"><svg viewBox="0 0 120 94" aria-hidden="true"><rect x="4" y="4" width="112" height="84" rx="10"/><path d="M5 24H116M14 14h2m9 0h2m9 0h2M18 40h24v33H18ZM56 42h45M56 56h29M56 70h38"/></svg></span>
+    <span class="slip code-sheet"><svg viewBox="0 0 120 94" aria-hidden="true"><path d="M33 22 8 47 33 70M85 22 111 47 85 70M72 8 49 85"/></svg></span>
+    <span class="slip idea-sheet"><svg viewBox="0 0 120 94" aria-hidden="true"><use href="#star" x="13" y="13" width="75" height="75"/><use href="#star" x="76" width="37" height="37"/></svg></span>
+    <svg class="folder-front" viewBox="0 0 440 300" aria-hidden="true">
+     <path d="M16 101Q14 86 30 86H419Q430 86 429 105L416 270Q414 289 398 289H42Q24 289 23 271Z" fill="var(--sun)"/>
+     <path d="M42 109H399" stroke="#fff0a9"/>
+     <g transform="translate(322 183) rotate(13)">
+      <path d="M6 17Q6 0 24 0H66Q80 0 80 18V55Q80 75 64 75H23Q6 75 6 59Z" fill="#fffdf6"/>
+      <use href="#wink" x="14" y="7" width="58" height="42"/>
+      <g class="folder-eyes" fill="currentColor" stroke="none"><ellipse cx="31" cy="28" rx="6.4" ry="9"/><ellipse cx="55" cy="28" rx="6.4" ry="9"/></g><path d="M31 53Q43 68 55 53"/>
+     </g>
+    </svg>
+    <span class="folder-tab" aria-hidden="true">My code</span>
+    <svg viewBox="0 0 66 64" aria-hidden="true" class="folder-spark"><use href="#star"/></svg>
+    <svg viewBox="0 0 66 64" aria-hidden="true" class="folder-spark small"><use href="#star"/></svg>
+   </a>
+  </div>
+  <div id="selected-projects" class="folio-list" data-reveal></div>
+ </section>
+ <section id="activities" class="activities section" aria-labelledby="activities-title">
+  <div class="wrap activity-grid">
+   <div class="trophy-area" data-reveal>
+    <button type="button" class="win" aria-label="Celebrate the hackathons" title="Celebrate">
+     <svg viewBox="0 0 360 315" aria-hidden="true" class="cup">
+      <ellipse cx="181" cy="282" rx="133" ry="15" fill="#90d7b9" stroke="none"/>
+      <g class="cup-body" stroke-width="5.4">
+       <g fill="var(--sun)" fill-rule="evenodd"><path d="M105 60H44Q32 60 35 79Q43 157 123 158L129 138Q61 136 57 82H105ZM251 60H315Q327 60 324 79Q317 157 237 158L230 138Q298 136 302 82H251Z"/>
+       <path d="M159 165Q182 218 131 235L132 246H230L229 233Q182 216 204 164Z"/>
+       <path d="M97 42Q97 185 180 185Q262 185 262 42Z"/>
+       <path d="M87 35Q87 28 96 28H263Q273 28 273 35V46Q273 54 265 54H96Q87 54 87 46Z"/></g>
+       <path d="M120 68Q120 96 131 117" stroke="white" stroke-width="9"/>
+       <path d="M229 68Q218 142 174 160Q233 156 244 68" fill="#ffa922" stroke="none"/>
+       <g class="smiling-cup"><ellipse cx="160" cy="95" rx="5" ry="9" fill="var(--ink)"/><ellipse cx="202" cy="95" rx="5" ry="9" fill="var(--ink)"/>
+        <path d="M158 120Q178 149 204 120M153 126 162 116M198 116 208 125" stroke-width="5"/></g>
+       <path d="M121 236H240L251 282H110Z" fill="var(--blue)"/>
+       <path d="M150 249h61v20h-61Z" fill="white"/>
+       <path d="M169 259H191"/>
+      </g>
+      <g class="celebration">
+       <use href="#star" x="6" y="161" width="54" height="54" color="#fffdf6"/>
+       <use href="#star" x="284" y="8" width="40" height="40" color="var(--blue)"/>
+       <use href="#star" x="28" y="14" width="26" height="26" color="#ffa4a6"/>
+       <path d="M66 206l10 19m-43 16 15 2m234-77 21-6m-9 33 25 12m-53 4 7 18" stroke-width="6"/>
+      </g>
+     </svg>
+     <span class="winner-note">Tap for confetti!</span>
+    </button>
+   </div>
+   <div class="activities-content" data-reveal>
+    <h2 class="display" id="activities-title">Extracurricular<span class="blue-word">.</span></h2>
+    <p class="event-intro">My hackathon experience and workshops.</p>
+    <ul class="event-list">
+     <li><span class="result">Top 3</span><div><h3>Srinathon 2.0</h3><p>Mangaluru · Hospital Queue Management System</p><p>We helped patients follow their place in line and staff manage the queue.</p><button data-cert="7">Participation certificate</button></div></li>
+     <li><span class="result">Top 5</span><div><h3>Sapthagiri Hackathon</h3><p>Bengaluru · TaskButler</p><p>I built voice controls for email, calendar and music in an AI productivity assistant.</p><button data-cert="8">Participation certificate</button></div></li>
+     <li><span class="result">Flutter</span><div><h3>Mobile app development</h3><p>Session at Canara Engineering College</p><button data-cert="9">Workshop certificate</button></div></li>
+    </ul>
+   </div>
+  </div>
+ </section>
+ <section class="hobbies section wrap" id="hobbies" aria-labelledby="hobbies-title">
+  <div class="title-row">
+   <h2 class="display" id="hobbies-title">Hobbies<span class="blue-word">.</span></h2>
+   <span class="annotation game-hint">Try them out! <svg viewBox="0 0 66 64" aria-hidden="true"><use href="#star"/></svg></span>
+  </div>
+  <div class="objects" data-reveal>
+   <a class="toy shutter" href="https://drive.google.com/drive/folders/1_2iAzDUOxS6tqyXFTyzM93wXu-3M8a3k" target="_blank" rel="noopener noreferrer" aria-label="Photography, view my gallery on Google Drive (opens in a new tab)">
+    <span class="toy-stage">
+     <svg class="camera" viewBox="0 0 315 250" aria-hidden="true">
+      <g class="mini-print">
+       <path d="M107 104H216V236H107Z" fill="#fffdf6"/>
+       <image href="assets/camera.webp" x="115" y="114" width="93" height="93" preserveAspectRatio="xMaxYMid slice"/>
+      </g>
+      <g class="camera-body">
+       <rect x="65" y="52" width="42" height="26" rx="9" fill="#ff8f86"/>
+       <path d="M114 82 129 42Q130 38 140 38H192Q204 38 209 48L221 78Z" fill="#faf9f0"/>
+       <rect x="45" y="68" width="225" height="147" rx="26" fill="#fffdf6"/>
+       <path d="M45 103H270V187H45Z" fill="#ffb728"/>
+       <rect x="141" y="49" width="49" height="12" rx="4" fill="#b3dbff" stroke-width="3"/>
+       <circle cx="159" cy="143" r="62" fill="white"/>
+       <circle cx="159" cy="143" r="49" fill="#2c2c32"/>
+       <circle class="lens" cx="159" cy="143" r="33" fill="#526cf9"/>
+       <ellipse cx="150" cy="133" rx="10" ry="12" stroke="none" fill="white"/>
+       <circle cx="170" cy="149" r="5" stroke="none" fill="#f7f3ff"/>
+       <circle cx="73" cy="128" r="11" fill="#ff817c"/>
+       <path d="M231 82h17" stroke-width="8"/>
+       <path d="M237 122h13m-13 13h13m-13 12h13" stroke-width="4"/>
+      </g>
+      <g class="flash"><use href="#star" width="62" height="62" x="217" y="14" color="var(--sun)"/><use href="#star" width="30" height="30" x="259" y="0" color="white"/></g>
+     </svg>
+     <span class="camera-card"><img loading="lazy" src="assets/camera.webp" alt="Shashank looking through a Nikon camera"></span></span>
+    <span class="toy-name">Photography</span><span class="toy-action">View gallery ↗</span>
+   </a>
+   <button type="button" class="toy travel" aria-label="Travelling, fly the plane" aria-pressed="false">
+     <span class="toy-stage"><svg viewBox="0 0 315 250" aria-hidden="true">
+      <path d="M36 203c-10-36 80-62 52-16s-53-14 82-33" stroke-dasharray="8 10"/>
+      <g class="paper-fly"><path fill="#fffdf6" d="M36 83 287 34l-124 179-38-78-53 7 23-31Z"/>
+       <path fill="#bba2fb" d="m36 83 251-49-192 77-23 31 53-7L287 34"/>
+       <path fill="#86b4ff" d="m125 135 162-101-124 179Z"/></g>
+      <use href="#star" x="25" y="23" width="41" height="41" fill="#ffd342"/><use href="#star" x="240" y="150" width="54" height="54" fill="#fffdf6"/>
+     </svg></span><span class="toy-name">Travelling</span><span class="toy-action">Fly the plane</span>
+   </button>
+   <button type="button" class="toy cricket" aria-label="Cricket, hit a six" aria-pressed="false">
+    <span class="toy-stage"><svg viewBox="0 0 315 250" aria-hidden="true">
+     <path d="M54 225h169m15 0h25"/>
+     <g class="cricket-bat" transform="rotate(34 135 125)">
+      <rect x="128" y="10" width="22" height="94" rx="7" fill="#00afa6"/><path d="M127 26h24m-24 15h24m-24 15h24m-24 15h24" stroke-width="2"/>
+      <rect x="108" y="82" width="65" height="153" rx="11" fill="#f1b36d"/><rect x="102" y="81" width="62" height="152" rx="11" fill="#ffe8a8"/>
+      <path fill="#416cff" d="M112 97h43v56l-22-20-21 20Z"/><path d="M117 200h32m-32 12h22" stroke-width="2"/>
+     </g><g class="cricket-ball"><circle cx="229" cy="179" r="34" fill="#ff665e"/><path d="m206 156q28 7 45 46" stroke="#fff" stroke-dasharray="3 6"/></g>
+     <path d="m252 129 8-23m9 34 23-13" stroke-width="6"/>
+    </svg></span><span class="toy-name">Cricket</span><span class="toy-action">Hit a six</span>
+   </button>
+   <button class="toy spin" type="button" aria-pressed="false" aria-label="Listening to songs, spin the record">
+    <span class="toy-stage">
+     <svg class="record-player" viewBox="0 0 315 250" aria-hidden="true">
+      <rect x="35" y="36" width="245" height="184" rx="20" fill="#c0aeff"/>
+      <rect x="35" y="27" width="245" height="184" rx="19" fill="#ff9da3"/>
+      <path d="M233 49h26m-26 12h26M234 190h20" stroke-width="4"/>
+      <g class="vinyl">
+       <circle cx="136" cy="119" r="77" fill="#1c1c22"/>
+       <circle cx="136" cy="119" r="62" stroke="#444550" stroke-width="3"/>
+       <circle cx="136" cy="119" r="48" stroke="#444550" stroke-width="3"/>
+       <path d="M70 116A70 70 0 0 1 104 59L119 86A37 37 0 0 0 100 114ZM202 121A70 70 0 0 1 170 177L154 149A37 37 0 0 0 172 120Z" fill="#fff" opacity=".25" stroke="none"/>
+       <circle cx="136" cy="119" r="30" fill="#ffdc52"/>
+       <path d="M119 124Q135 143 151 123M130 107v6m13-6v6" stroke-width="4"/>
+      </g>
+      <g class="arm"><path d="M245 85 239 134 212 160" stroke-width="15" /><path d="M245 85 239 134 212 160" stroke="#fffdf6" stroke-width="7"/>
+       <circle cx="245" cy="85" r="13" fill="white"/><path d="m195 161 18-18 15 16-18 16Z" fill="var(--blue)"/></g>
+      <g class="notes-air" stroke-width="4.5"><path d="M25 70V33L55 23V55M267 19V-12q15 2 20 12"/><g fill="currentColor"><ellipse cx="17" cy="70" rx="8" ry="6"/><ellipse cx="47" cy="56" rx="8" ry="6"/><ellipse cx="259" cy="20" rx="8" ry="6"/></g></g>
+     </svg>
+    </span>
+    <span class="toy-name">Listening to songs</span><span class="toy-action">Spin the record</span>
+   </button>
+   <button class="toy chats" type="button" aria-pressed="false" aria-label="Socializing, say hi">
+     <span class="toy-stage"><svg viewBox="0 0 315 250" aria-hidden="true">
+       <g class="speak-one"><path fill="#fffdf6" d="M59 36h102q34 0 34 34v49q0 34-34 34h-59l-47 29 5-29q-35 0-35-34V70q0-34 34-34Z"/>
+        <path d="M85 76v12m40-12v12m-48 15q29 35 55 0" stroke-width="7"/>
+       </g><g class="speak-two"><path fill="#ffdd54" d="M168 111h88q32 0 32 33v30q0 34-30 34l7 26-47-26h-50q-34 0-34-32v-33q0-32 34-32Z"/>
+        <g fill="#171812"><circle cx="178" cy="159" r="6"/><circle cx="211" cy="159" r="6"/><circle cx="244" cy="159" r="6"/></g>
+       </g><path d="m220 70 18-28m0 43 35-8" stroke-width="7"/>
+     </svg></span><span class="toy-name">Socializing</span><span class="toy-action">Say hi!</span>
+   </button>
+  </div>
+ </section>
+ <section id="certificates" class="certificates section" aria-labelledby="cert-title">
+  <div class="wrap">
+   <h2 class="display" id="cert-title">Certificates<span class="blue-word">.</span></h2>
+   <div class="cert-grid">
+    <div class="cert-list" role="group" aria-label="Choose a certificate to read" data-reveal>
+     <button aria-pressed="true" aria-controls="cert-notes" type="button"><span>Programming in Java</span><small>NPTEL</small></button>
+     <button aria-pressed="false" aria-controls="cert-notes" type="button"><span>Blockchain and its Applications</span><small>NPTEL</small></button>
+     <button aria-pressed="false" aria-controls="cert-notes" type="button"><span>Claude Code in Action</span><small>Anthropic</small></button>
+     <button aria-pressed="false" aria-controls="cert-notes" type="button"><span>Problem Solving (Basic)</span><small>HackerRank</small></button>
+     <button aria-pressed="false" aria-controls="cert-notes" type="button"><span>MongoDB for Students</span><small>MongoDB</small></button>
+    </div>
+    <div class="credential" data-reveal>
+     <div class="ticket" id="cert-notes" aria-live="polite" aria-atomic="true">
+      <svg viewBox="0 0 90 110" class="award" aria-hidden="true">
+       <path d="M27 51 11 98 29 92 37 106 52 62M61 51 79 98 62 92 56 106 38 62" fill="var(--blue)"/>
+       <path d="M36 10 45 2 55 10 68 8 71 19 84 25 82 38 88 48 78 57 77 70 65 71 57 82 46 77 34 82 25 71 14 70 12 57 3 48 9 37 6 24 18 19 22 8Z" fill="var(--ticket-color)"/>
+       <circle cx="45" cy="42" r="24" fill="white"/>
+       <path d="M32 42 42 52 59 33" stroke-width="5"/>
+      </svg>
+      <div class="cert-copy"><span>NPTEL</span><h3>Programming in Java</h3><p>Java fundamentals and object-oriented programming.</p><b>83%</b><a class="view-credential" data-cert="0" href="https://drive.google.com/file/d/1nwyk1lVMmVmRKTlwOSvDgJdatDZcuiXj/view" target="_blank" rel="noopener noreferrer">View certificate</a></div>
+      <div class="cert-copy" hidden><span>NPTEL</span><h3>Blockchain and its Applications</h3><p>Blockchain concepts and applications.</p><b>55%</b><button class="view-credential" data-cert="1">View certificate</button></div>
+      <div class="cert-copy" hidden><span>Anthropic</span><h3>Claude Code in Action</h3><p>Using a coding assistant in a development workflow.</p><button class="view-credential" data-cert="2">View certificate</button></div>
+      <div class="cert-copy" hidden><span>HackerRank</span><h3>Problem Solving (Basic)</h3><p>Problem solving using data structures and algorithms.</p><button class="view-credential" data-cert="4">View certificate</button></div>
+      <div class="cert-copy" hidden><span>MongoDB</span><h3>MongoDB for Students</h3><p>A collection of certificates from the student learning programme.</p><button class="view-credential" data-group="MongoDB">Explore 12 certificates</button></div>
+     </div>
+    </div>
+   </div>
+   <button type="button" class="primary all-certs" data-group="All">Explore all 22 certificates</button>
+  </div>
+ </section>
+ <section id="playground" class="playground wrap section" aria-labelledby="play-title">
+  <div class="skills" data-reveal>
+   <h2 id="play-title" class="display">Playground<span>.</span></h2>
+   <p>Leave a little trace of yourself. Add a sticker, draw a doodle, then tap the camera to take home an instant print.</p>
+   <div class="skill-buttons" aria-label="Skill stickers">
+    <button data-stamp="web" style="--paint:#bcd7ff"><span>&lt;/&gt;</span>Web</button>
+    <button data-stamp="api" style="--paint:#addfc7"><span>{ }</span>Backend</button>
+    <button data-stamp="ai" style="--paint:#ffcbde"><span>✳</span>AI</button>
+    <button data-stamp="ui" style="--paint:#fce67b"><span>✎</span>Design</button>
+   </div>
+   <div class="tool-note" aria-live="polite"><b id="tool-title">Web development</b><span id="tool-list">React, Next.js, JavaScript and CSS</span></div>
+  </div>
+  <div class="sketch" data-reveal>
+   <div class="page">
+    <div class="canvas-holder">
+     <canvas id="pad" aria-label="Drawing area. Draw with a finger or mouse, or use the skill buttons to add stickers."></canvas>
+    </div>
+    <div class="pens">
+     <div class="palette" role="group" aria-label="Ink colour">
+      <button style="--pen:#2441eb" aria-label="Blue ink" aria-pressed="true"></button>
+      <button style="--pen:#181914" aria-label="Black ink" aria-pressed="false"></button>
+      <button style="--pen:#f35556" aria-label="Red ink" aria-pressed="false"></button>
+      <button style="--pen:#21926a" aria-label="Green ink" aria-pressed="false"></button>
+     </div>
+     <div class="controls">
+      <button id="eraser" type="button" title="Eraser" aria-pressed="false" aria-label="Eraser"><svg viewBox="0 0 24 24"><path d="m3 13 10-10q1-1 2 0l6 6q1 1 0 2L11 21H9l-6-6q-1-1 0-2ZM7 9l8 8m-4 4h10"/></svg></button>
+      <button id="undo" title="Undo" aria-label="Undo"><svg><use href="#reply"/></svg></button>
+      <button id="clear" title="Clear drawing" aria-label="Clear drawing"><svg><use href="#bin"/></svg></button>
+      <button id="save" title="Print my doodle" aria-label="Preview and download your instant print"><svg viewBox="0 0 24 24"><path d="M4 6h3l1-3h8l1 3h3q2 0 2 2v11q0 2-2 2H4q-2 0-2-2V8q0-2 2-2Z"/><circle cx="12" cy="13" r="4"/></svg></button>
+     </div>
+    </div>
+   </div>
+   <span role="status" class="sr" id="pad-status"></span>
+  </div>
+ </section>
+ <section class="get-in-touch" id="contact" aria-labelledby="contact-title">
+ <div class="wrap">
+  <div class="footer-content">
+   <div><h2 class="display" id="contact-title">Let’s talk<span>.</span></h2>
+   <div class="email"><a class="line-link" href="mailto:shashankhegde193@gmail.com">shashankhegde193@gmail.com</a>
+    <button class="round" id="copy" aria-label="Copy email" title="Copy email"><svg><use href="#copy-icon"/></svg></button>
+    <span role="status" id="copy-status"></span></div>
+    <div class="contact-list">
+     <a href="tel:+919113094089">+91 91130 94089</a>
+     <a href="https://www.instagram.com/shashank.hegde_/" target="_blank" rel="noopener noreferrer">Instagram</a>
+     <a href="https://leetcode.com/u/hegdegshashank/" target="_blank" rel="noopener noreferrer">LeetCode</a>
+     <a href="https://drive.google.com/file/d/1nLM5CNgenAs_JFd1eLX_KVNa0yNa9Ezn/view" target="_blank" rel="noopener noreferrer">View resume</a>
+    </div>
+   </div>
+   <svg class="paperplane" viewBox="0 0 350 181" aria-hidden="true">
+    <path class="flight" pathLength="1" d="M4 124Q56 141 108 113C227 49 130 6 114 68 96 143 199 196 255 104"/>
+    <g class="plane"><path d="m172 52 171-43-66 131-28-49-33 26 2-47Z" stroke-linejoin="round" fill="#fffdf4"/><path d="M217 118 232 80 342 10 250 91Z" fill="#7394ff"/><path d="M218 70 340 11"/></g>
+   </svg>
+  </div>
+  </div>
+ </section>
+ <section id="message" aria-labelledby="message-title" class="message-section">
+  <div class="wrap letter-grid">
+   <div class="letter-copy">
+    <h2 id="message-title" class="display">Send a <br><span>message.</span></h2>
+    <p>Have a project in mind, an opportunity to share or a song I should hear? I’d love to hear from you.</p>
+    <div class="sign"><img src="assets/professional.png" alt="Shashank Hegde" loading="lazy"><span>Shashank Hegde</span></div>
+   </div>
+   <form id="postcard" class="postcard" action="https://formsubmit.co/shashankhegde193@gmail.com" method="post" data-reveal>
+    <div class="salutation">Dear Shashank,</div>
+    <div class="mail-stamp" aria-hidden="true">
+     <svg viewBox="0 0 58 42"><use href="#wink"/><g fill="currentColor" stroke="none" class="stamp-pupils"><ellipse cx="17" cy="21" rx="5.7" ry="8.1"/><ellipse cx="41" cy="21" rx="5.7" ry="8.1"/></g></svg>
+    </div>
+    <div class="from-line">
+     <label>Your name<input name="sender" autocomplete="name" placeholder="Name" type="text" required maxlength="80" pattern=".*[^\s].*"></label>
+     <label>Your email<input name="email" autocomplete="email" placeholder="you@example.com" type="email" required maxlength="180"></label>
+    </div>
+    <label>Your message<textarea name="letter" rows="3" maxlength="1200" required placeholder="I wanted to ask about…"></textarea></label>
+    <div class="letter-actions">
+     <button type="submit" class="primary">Send message <svg aria-hidden="true"><use href="#mail"/></svg></button>
+     <button type="button" class="line-link copy-draft">Copy message</button>
+    </div>
+    <p role="status" id="send-status">FormSubmit delivers your message to my inbox.</p>
+   </form>
+  </div>
+ </section>
+</main>
+<footer id="footer">
+ <div class="wrap">
+  <div class="bottom"><span>Shashank Hegde</span><button class="line-link" data-replay hidden>Replay intro</button><div class="profiles"><a class="line-link" href="https://github.com/ShashankHegde-svg" target="_blank" rel="noopener noreferrer">GitHub</a><a class="line-link" href="https://www.linkedin.com/in/shashankgopalkrishnahegde/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div><a class="line-link return-top" href="#home"><svg aria-hidden="true" viewBox="0 0 58 42"><use href="#wink"/><g class="up-eyes" fill="var(--ink)" stroke="none"><ellipse cx="17" cy="21" rx="5.7" ry="8.1"/><ellipse cx="41" cy="21" rx="5.7" ry="8.1"/></g></svg>Back to top</a></div>
+ </div>
+</footer>
+<dialog class="instant" aria-labelledby="print-title"><div class="print-head"><h2 id="print-title">Your instant print</h2><button class="round" aria-label="Close print">×</button></div><div class="print-blank"></div><a class="primary" download="My-doodle.png">Download PNG</a></dialog>
+<dialog id="cover" class="cover book-entry" aria-labelledby="cover-name">
+ <div class="cover-shell">
+  <div class="cover-top">
+   <div class="cover-owner"><svg aria-hidden="true" viewBox="0 0 44 44"><path d="M3 20C2-1 38-6 41 19S4 51 3 20Z" fill="var(--paper)"/><path d="M12 24Q21 37 32 23M15 14v4m10-5v4" stroke-width="3.5"/></svg> Shashank Hegde</div>
+   <div class="cover-tools">
+    <button type="button" class="cover-pause" aria-label="Pause motion"><svg aria-hidden="true"><use href="#pause"/></svg></button>
+    <button type="button" class="cover-skip" data-enter>Skip intro <span aria-hidden="true">↗</span></button>
+   </div>
+  </div>
+  <div class="notebook">
+   <div class="binding" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+   <div class="cover-page">
+    <div class="page-toys" aria-hidden="true">
+     <div class="mini-print-cover">
+      <img src="assets/lake.webp" alt="" draggable="false">
+      <span>hello there!</span>
+      <svg viewBox="0 0 62 61"><path d="M9 24 11 4m11 27L40 9M32 45l25-8"/></svg>
+     </div>
+     <svg class="paper-plane" viewBox="0 0 300 215">
+      <path d="M13 164c45-42 91-46 123-21s-36 42-29-4q4-29 62-55" pathLength="1" stroke-dasharray=".025 .032" stroke-width="3.5"/>
+      <g stroke-width="3.6">
+       <path d="M99 42 276 16 163 126l-18-39-15-8Z" fill="#ffc9d8"/>
+       <path d="M130 79l146-63-130 79-3 26Z" fill="#f68ea9"/>
+       <path d="M143 121l16-13-13-13Z" fill="var(--ink)"/>
+       <path d="m146 95 130-79-51 126Z" fill="#ffbbd4"/>
+      </g>
+     </svg>
+     <svg class="book-star" viewBox="0 0 66 64"><use href="#star" color="#ff8a4a"/></svg>
+     <svg class="book-spark" viewBox="0 0 50 50"><use href="#spark" stroke="var(--blue)"/></svg>
+     <svg class="book-pencil" viewBox="0 0 330 185" stroke-width="4">
+      <path class="pencil-line" pathLength="1" d="M5 58C93 10 60 21 39 90s123-113 61 7q-39 74 57 19" stroke="var(--blue)" stroke-width="6"/>
+      <g class="pen-tip" transform="translate(157 116) rotate(-34)">
+       <path fill="#ffdbab" d="M0 0 38-19H176Q197-1 176 19H38Z"/>
+       <path fill="#181910" d="M0 0 14-7Q20-3 14 7Z"/><path fill="var(--sun)" d="M38-19h111v38H38L46 7l-7-8 7-9Z"/>
+       <path fill="#ffa88c" d="M163-19h14c19 0 23 38 0 38h-14Z"/>
+       <path d="M46 7h104m-104-17h104"/><path fill="#fff" d="M145-19h18v38h-18Z"/>
+      </g>
+     </svg>
+    </div>
+    <button class="book-friend" aria-label="Make the sticker wink" type="button">
+     <svg viewBox="-6 -6 212 216" aria-hidden="true">
+      <polygon class="burst" points="198.92,103.96 176.80,118.50 189.88,141.51 163.88,146.48 167.15,172.75 141.23,167.39 134.20,192.91 112.30,178.04 96.04,198.92 81.50,176.80 58.49,189.88 53.52,163.88 27.25,167.15 32.61,141.23 7.09,134.20 21.96,112.30 1.08,96.04 23.20,81.50 10.12,58.49 36.12,53.52 32.85,27.25 58.77,32.61 65.80,7.09 87.70,21.96 103.96,1.08 118.50,23.20 141.51,10.12 146.48,36.12 172.75,32.85 167.39,58.77 192.91,65.80 178.04,87.70" fill="#ffda4c" stroke-width="3.2"/>
+      <g class="face-details" stroke-width="4.5">
+       <g class="cover-eye"><ellipse cx="80" cy="84" rx="20" ry="29" fill="white"/><ellipse class="cover-pupil" cx="80" cy="86" rx="9" ry="14" fill="currentColor"/></g>
+       <g class="cover-eye"><ellipse cx="120" cy="84" rx="20" ry="29" fill="white"/><ellipse class="cover-pupil" cx="120" cy="86" rx="9" ry="14" fill="currentColor"/></g>
+       <path d="M65 123q34 37 70-1m-76 4 9-8m63-1 10 7"/>
+      </g>
+     </svg>
+    </button>
+    <h2 id="cover-name"><span>Shashank’s</span>Sketchbook<svg viewBox="0 0 610 43" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M5 25Q255-1 602 13 423 13 309 38"/></svg></h2>
+    <p>Full-Stack Developer &amp; AI Enthusiast</p>
+    <button class="cover-enter" type="button" data-enter autofocus>Open sketchbook <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></button>
+   </div>
+  </div>
+ </div>
+</dialog>
+</body>
+</html>
